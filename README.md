@@ -1,25 +1,12 @@
-# Atharva Barve — Portfolio
+# Atharva Barve Portfolio
 
-A minimal personal portfolio built with HTML, CSS, and JavaScript.
+A static portfolio site. Open `index.html` directly or serve this folder with any static file server.
 
-### Features
-- Responsive design
-- Light and dark mode
-- Experience and project showcase
-- Social and contact links
+## Files
 
-### Tech Stack
-HTML · CSS · JavaScript · Bootstrap Icons
-
-### Projects
-- **Seyn** — Desktop music player built with Electron.
-- **Distributed Job Processing System** — Backend job processing system.
-- **KrishiSarthi** — Crop recommendation platform.
-
-### Run Locally
-Clone the repository and open `index.html` in your browser.
-
-### Connect
-- [GitHub](https://github.com/AtharvaBarve)
-- Email — barveatharva57@gmail.com
-  
+- `index.html` — page content and metadata
+- `assets/styles.css` — layout, responsive styles, and theme colors
+- `assets/script.js` — theme toggle and footer year
+- `assets/banner.jpg` — banner image
+- `assets/images/profile.png` — profile image
+- `assets/fonts/` — locally hosted Geist Mono font and its OFL license

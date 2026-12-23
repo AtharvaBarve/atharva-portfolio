@@ -42,9 +42,7 @@
             <path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z" />
         </symbol>
         <symbol id="music" viewBox="0 0 24 24">
-            <path d="M9 18V5l11-2v13M9 9l11-2" />
-            <ellipse cx="6" cy="18" rx="3" ry="2" />
-            <ellipse cx="17" cy="16" rx="3" ry="2" />
+            <path d="M9 18V5l11-2v13M9 9l11-2" /><ellipse cx="6" cy="18" rx="3" ry="2" /><ellipse cx="17" cy="16" rx="3" ry="2" />
         </symbol>
         <symbol id="server" viewBox="0 0 24 24">
             <rect x="3" y="4" width="18" height="6" rx="2" />
@@ -52,8 +50,15 @@
             <path d="M7 7h.1M7 17h.1M10 7h7M10 17h7" />
         </symbol>
         <symbol id="compass" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9" />
-            <path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8 4.8-2.2Z" />
+            <path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" />
+            <circle cx="12" cy="9" r="2.2" />
+            <path d="M12 12v3m-2-1 2 2 2-2" />
+        </symbol>
+        <symbol id="job-flow" viewBox="0 0 24 24">
+            <rect x="2.5" y="8" width="5" height="8" rx="1" />
+            <rect x="16.5" y="3" width="5" height="6" rx="1" />
+            <rect x="16.5" y="15" width="5" height="6" rx="1" />
+            <path d="M7.5 12h5a4 4 0 0 0 4-4m-4 4a4 4 0 0 1 4 4M10 10l2 2-2 2" />
         </symbol>
     </svg>
     <div class="banner" aria-hidden="true"></div>
@@ -106,28 +111,28 @@
             <h2 class="section-heading"><span>02 /</span> Projects</h2>
             <div class="project-list">
                 <article class="project">
-                    <div class="project-icon" aria-hidden="true"><svg class="stroke"><use href="#music" /></svg></div>
+                    <div class="project-icon seyn-mark" aria-hidden="true"><img src="assets/projects/seyn.svg" alt=""></div>
                     <div>
                         <h3><a href="https://github.com/AtharvaBarve/seyn" target="_blank" rel="noopener noreferrer">Seyn</a></h3>
-                        <p>A desktop music player for local libraries, YouTube, and YouTube Music, with cached playback, synced lyrics, playlists, listening history, and recommendations.</p>
+                        <p>A desktop player for local libraries, YouTube, and YouTube Music. Online tracks play from direct audio sources when available; a validated local cache and download fallback keep playback practical, while provider adapters manage source selection.</p>
                         <div class="stack"><span>Electron</span><span>TypeScript</span><span>Python</span><span>SQLite</span></div>
                     </div>
                     <a class="source-link" href="https://github.com/AtharvaBarve/seyn" aria-label="View Seyn on GitHub" target="_blank" rel="noopener noreferrer"><svg class="solid"><use href="#github" /></svg></a>
                 </article>
                 <article class="project">
-                    <div class="project-icon" aria-hidden="true"><svg class="stroke"><use href="#compass" /></svg></div>
+                    <div class="project-icon navisense-mark" aria-hidden="true"><img src="assets/projects/navisense.svg" alt=""></div>
                     <div>
                         <h3><a href="https://github.com/AtharvaBarve/NaviSense" target="_blank" rel="noopener noreferrer">NaviSense</a></h3>
-                        <p>A voice-first Android mobility assistant for visually impaired users, combining pedestrian routing with live camera obstacle detection, spoken guidance, and directional haptics.</p>
+                        <p>An experimental mobility assistant for visually impaired users. It selects from simulated routes, analyzes camera frames by left, center, and right zones for obstacles, and gives spoken and haptic direction cues with a blocked-path detour flow.</p>
                         <div class="stack"><span>Kotlin</span><span>Jetpack Compose</span><span>ML Kit</span><span>OSRM</span></div>
                     </div>
                     <a class="source-link" href="https://github.com/AtharvaBarve/NaviSense" aria-label="View NaviSense on GitHub" target="_blank" rel="noopener noreferrer"><svg class="solid"><use href="#github" /></svg></a>
                 </article>
                 <article class="project">
-                    <div class="project-icon" aria-hidden="true"><svg class="stroke"><use href="#server" /></svg></div>
+                    <div class="project-icon jobs-mark" aria-hidden="true"><img src="assets/projects/distributed-jobs.svg" alt=""></div>
                     <div>
                         <h3><a href="https://github.com/AtharvaBarve/distributed-job-system" target="_blank" rel="noopener noreferrer">Distributed Job Processing System</a></h3>
-                        <p>A Spring Boot job platform with concurrent workers, PostgreSQL-backed job state, Redis Streams dispatch, retry and recovery flows, and pluggable handlers.</p>
+                        <p>Background work runs across worker processes, with PostgreSQL as the source of truth and Redis Streams for dispatch. A transactional outbox, atomic database job claims, retries, and stale-entry recovery address lost dispatches, duplicate delivery, and worker crashes.</p>
                         <div class="stack"><span>Java</span><span>Spring Boot</span><span>PostgreSQL</span><span>Redis</span></div>
                     </div>
                     <a class="source-link" href="https://github.com/AtharvaBarve/distributed-job-system" aria-label="View Distributed Job Processing System on GitHub" target="_blank" rel="noopener noreferrer"><svg class="solid"><use href="#github" /></svg></a>

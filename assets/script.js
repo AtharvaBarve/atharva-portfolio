@@ -1,6 +1,7 @@
 // Theme toggle and current-year footer.
 const root = document.documentElement;
 const toggle = document.getElementById('theme-toggle');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function setTheme(theme) {
     root.dataset.theme = theme;
@@ -16,6 +17,7 @@ try {
 
 toggle.addEventListener('change', () => {
     const nextTheme = toggle.checked ? 'light' : 'dark';
+    root.classList.add('theme-interactive');
     setTheme(nextTheme);
     try {
         localStorage.setItem('atharva-portfolio-theme', nextTheme);
@@ -26,10 +28,28 @@ toggle.addEventListener('change', () => {
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// Play reveals when elements enter view. Unobserved content stays fully visible.
+if ('IntersectionObserver' in window) {
+    const revealTargets = document.querySelectorAll('.section-heading, .experience-row, .project');
+    const revealObserver = new IntersectionObserver(entries => {
+        for (const { target, isIntersecting } of entries) {
+            if (!isIntersecting) continue;
+            revealObserver.unobserve(target);
+
+            // An observer callback can arrive after the element has scrolled past.
+            const { top, bottom } = target.getBoundingClientRect();
+            if (!reducedMotion.matches && top < window.innerHeight && bottom > 0) {
+                target.classList.add('reveal');
+            }
+        }
+    });
+
+    revealTargets.forEach(target => revealObserver.observe(target));
+}
+
 // Lightweight seasonal snowfall overlay.
 const snowCanvas = document.getElementById('snowfall');
 const snowContext = snowCanvas.getContext('2d');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let flakes = [];
 let burstFlakes = [];
 let frameId;

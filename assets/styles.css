@@ -20,7 +20,14 @@
             --banner: 1;
             --sans: "DM Sans", Arial, sans-serif;
             --mono: "Geist Mono", "SFMono-Regular", Consolas, monospace;
-            --serif: "Newsreader", Georgia, serif
+            --serif: "Newsreader", Georgia, serif;
+            --motion-fast: 160ms;
+            --motion-theme: 240ms;
+            --motion-entrance: 320ms;
+            --motion-reveal: 360ms;
+            --motion-stagger: 55ms;
+            --motion-ease: cubic-bezier(.2, .7, .3, 1);
+            --motion-distance: 6px
         }
 
         html[data-theme=dark] {
@@ -202,7 +209,9 @@
             border-radius: 999px;
             color: var(--muted-strong);
             box-shadow: inset calc(var(--size) * .33) calc(var(--size) * -.25) 0;
-            transition: all 500ms;
+            transition: box-shadow var(--motion-theme) var(--motion-ease),
+                color var(--motion-theme) var(--motion-ease),
+                transform var(--motion-theme) var(--motion-ease);
         }
 
         .toggle:checked {
@@ -262,10 +271,6 @@
             margin-right: 3px
         }
 
-        .inline-link:hover {
-            text-decoration-color: var(--ink)
-        }
-
         .section {
             margin: 0 0 46px
         }
@@ -315,64 +320,72 @@
         }
 
         .project-list {
-            border-top: 1px solid var(--line)
+            border-top: 1px solid var(--line);
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 32px 24px;
+            padding-top: 18px
         }
 
         .project {
             display: grid;
-            grid-template-columns: 47px minmax(0, 1fr) 30px;
-            gap: 16px;
-            position: relative;
-            padding: 24px 0;
-            align-items: start;
-            border-bottom: 1px solid var(--line)
+            align-content: start;
+            min-width: 0
         }
 
-        .project:last-child {
-            border-bottom: 0;
-            padding-bottom: 2px
-        }
-
-        .project-icon {
-            width: 47px;
-            height: 47px;
-            border: 1px solid var(--line);
-            background: var(--soft);
-            color: var(--muted-strong);
-            border-radius: 8px;
+        .project-media {
+            aspect-ratio: 16 / 10;
             display: grid;
-            place-items: center
+            grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+            place-items: center;
+            margin-bottom: 10px;
+            background: var(--soft);
+            border-radius: 3px
         }
 
-        .project-icon svg {
-            width: 25px;
-            height: 25px
-        }
-
-        .project-icon img {
+        .seyn-preview img,
+        .project-cover img {
+            display: block;
             width: 100%;
             height: 100%;
+            min-height: 0;
             object-fit: contain;
-            padding: 1px;
-            background: var(--soft);
-            border-radius: 7px;
+            border-radius: 3px
         }
 
-        .project-icon.seyn-mark { color: var(--ink); }
-        .project-icon.jobs-mark { color: var(--ink); }
-        .project-icon.jobs-mark svg { width: 26px; height: 26px; }
+        .navisense-preview {
+            background: #252423;
+            padding-block: 8px;
+        }
+
+        .navisense-preview img {
+            display: block;
+            width: auto;
+            height: 100%;
+            min-height: 0;
+            max-width: 100%;
+            object-fit: contain;
+            border-radius: 3px;
+        }
+
+        .project-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 4px
+        }
 
         .project h3 {
             font-size: 16px;
             line-height: 1.4;
             font-weight: 600;
             letter-spacing: -.2px;
-            margin: 0 0 6px
+            margin: 0
         }
 
-        .project h3 a:hover {
-            text-decoration: underline;
-            text-underline-offset: 4px
+        .project h3 img {
+            vertical-align: -3px
         }
 
         .project p {
@@ -403,6 +416,7 @@
         }
 
         .source-link {
+            flex: none;
             width: 30px;
             height: 30px;
             display: grid;
@@ -410,7 +424,9 @@
             color: var(--muted-strong);
             border-radius: 5px;
             margin-top: -1px;
-            transition: background 120ms, color 120ms
+            position: relative;
+            transition: background-color var(--motion-fast) var(--motion-ease),
+                color var(--motion-fast) var(--motion-ease)
         }
 
         .source-link svg {
@@ -418,7 +434,7 @@
             height: 17px
         }
 
-        .source-link:hover {
+        .source-link:is(:hover, :focus-visible, :active) {
             background: var(--hover);
             color: var(--ink)
         }
@@ -442,6 +458,111 @@
 
         .footer a:hover {
             color: var(--ink)
+        }
+
+        .inline-link,
+        .project h3 a,
+        .footer a {
+            transition: text-decoration-color var(--motion-fast) var(--motion-ease),
+                color var(--motion-fast) var(--motion-ease)
+        }
+
+        .project h3 a,
+        .footer a {
+            text-decoration: underline 1px transparent;
+            text-underline-offset: 4px
+        }
+
+        :is(.inline-link, .project h3 a, .footer a):is(:hover, :focus-visible) {
+            text-decoration-color: currentColor
+        }
+
+        :is(.inline-link, .project h3 a, .footer a):active {
+            color: var(--body);
+            text-decoration-color: currentColor
+        }
+
+        .inline-link svg {
+            transition: color var(--motion-fast) var(--motion-ease)
+        }
+
+        .inline-link:is(:hover, :focus-visible) svg {
+            color: var(--muted-strong)
+        }
+
+        .source-link::before {
+            content: "↗" / "";
+            position: absolute;
+            top: 6px;
+            right: calc(100% + 2px);
+            font: 400 10px/1 var(--mono);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--motion-fast) var(--motion-ease),
+                transform var(--motion-fast) var(--motion-ease)
+        }
+
+        .source-link:is(:hover, :focus-visible)::before {
+            opacity: 1
+        }
+
+        .source-link:active,
+        .toggle:active {
+            color: var(--body)
+        }
+
+        .theme-interactive body,
+        .theme-interactive .banner {
+            transition: background-color var(--motion-theme) var(--motion-ease),
+                color var(--motion-theme) var(--motion-ease)
+        }
+
+        .theme-interactive .banner::before {
+            transition: opacity var(--motion-theme) var(--motion-ease),
+                filter var(--motion-theme) var(--motion-ease)
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .header {
+                animation: entrance-fade var(--motion-entrance) var(--motion-ease)
+            }
+
+            .intro > p {
+                animation: entrance-fade var(--motion-entrance) var(--motion-ease) backwards;
+                animation-delay: var(--motion-stagger)
+            }
+
+            .intro > p:nth-child(2) {
+                animation-delay: calc(2 * var(--motion-stagger))
+            }
+
+            .intro > p:nth-child(3) {
+                animation-delay: calc(3 * var(--motion-stagger))
+            }
+
+            .reveal {
+                animation: viewport-reveal var(--motion-reveal) var(--motion-ease)
+            }
+
+            :is(.header, .intro > p, .reveal):focus-within {
+                opacity: 1 !important
+            }
+
+            .reveal:focus-within {
+                transform: none !important
+            }
+
+            .source-link:is(:hover, :focus-visible)::before {
+                transform: translate(2px, -2px)
+            }
+        }
+
+        @keyframes entrance-fade {
+            from { opacity: 0 }
+        }
+
+        @keyframes viewport-reveal {
+            from { opacity: 0; transform: translateY(var(--motion-distance)) }
         }
 
         @media(max-width:600px) {
@@ -518,24 +639,10 @@
                 font-size: 14px
             }
 
-            .project {
-                grid-template-columns: 40px minmax(0, 1fr) auto;
-                gap: 11px;
-                padding: 20px 0
+            .project-list {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 26px
             }
-
-            .project-icon {
-                width: 40px;
-                height: 40px;
-                border-radius: 7px
-            }
-
-            .project-icon svg {
-                width: 22px;
-                height: 22px
-            }
-
-            .project-icon img { padding: 1px; }
 
             .project h3 {
                 font-size: 15px
@@ -590,7 +697,7 @@
                 scroll-behavior: auto
             }
 
-            * {
+            *, *::before, *::after {
                 transition: none !important
             }
         }
